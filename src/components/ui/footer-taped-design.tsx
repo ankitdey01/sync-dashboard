@@ -104,6 +104,18 @@ export function TapedFooter() {
               src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1292587&theme=dark&t=1792957819028"
             />
           </a>
+          <a
+            href="https://usefulshelf.co/apps/sync-music?utm_source=thesyncmusic.vercel.app&utm_medium=referral&utm_campaign=badge&utm_content=light"
+            target="_blank"
+            rel="nofollow noopener"
+          >
+            <img
+              src="https://usefulshelf.co/badge/sync-music.svg"
+              alt="Featured on UsefulShelf"
+              width={248}
+              height={66}
+            />
+          </a>
         </div>
 
         <div className="flex gap-4 items-center">
