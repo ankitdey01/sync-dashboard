@@ -1,7 +1,9 @@
 export const INVITE_URL =
   "https://discord.com/oauth2/authorize?client_id=1050725403276353557&permissions=36988944&scope=bot+applications.commands";
-export const SUPPORT_URL = "https://discord.gg/Bvt89hwNX9";
-export const VOTE_URL = "https://top.gg/bot/1050725403276353557/vote";
+export const SUPPORT_URL = "https://discord.gg/Bvt89hwNX9";export const VOTE_URL =
+  "https://top.gg/bot/1050725403276353557/vote";
+export const PRODUCT_HUNT_BADGE_URL =
+  "https://www.producthunt.com/products/sync-music?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-sync-music";
 export const REPO_URL =
   "https://github.com/ankitdey01/sync-main-music-bot-djs";
 export const AUTHOR_URL = "https://ankitdey.dev";

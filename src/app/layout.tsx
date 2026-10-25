@@ -13,7 +13,6 @@ import { SiteNav } from "@/components/site/SiteNav";
 import { TapedFooter } from "@/components/ui/footer-taped-design";
 import { AppErrorBoundary } from "@/components/error-boundary";
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { Analytics } from '@vercel/analytics/next';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -87,6 +86,45 @@ export default function RootLayout({
           <Preloader />
           <SiteNav />
           <main className="flex-1">{children}</main>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "SoftwareApplication",
+                    "@id": "https://thesyncmusic.vercel.app/#app",
+                    name: "Sync Music",
+                    applicationCategory: "MusicApplication",
+                    operatingSystem: "Discord",
+                    url: "https://thesyncmusic.vercel.app/",
+                    description:
+                      "Sync Music is a Discord music bot for shared voice-channel playback, queues, filters, and playlists.",
+                    sameAs: ["https://github.com/ankitdey01/sync-main-music-bot-djs"],
+                  },
+                  {
+                    "@type": "Organization",
+                    "@id": "https://thesyncmusic.vercel.app/#org",
+                    name: "Sync Music",
+                    url: "https://thesyncmusic.vercel.app/",
+                    sameAs: [
+                      "https://github.com/ankitdey01/sync-main-music-bot-djs",
+                      "https://discord.gg/Bvt89hwNX9",
+                    ],
+                    contactPoint: [
+                      {
+                        "@type": "ContactPoint",
+                        contactType: "customer support",
+                        url: "https://thesyncmusic.vercel.app/contact",
+                        availableLanguage: ["en"],
+                      },
+                    ],
+                  },
+                ],
+              }),
+            }}
+          />
           <TapedFooter />
           {/* Bottom blur margin - soft fade so first-paint and scrolled content melt into the page edge */}
           <div
@@ -97,7 +135,6 @@ export default function RootLayout({
         </ClerkProvider>
         </AppErrorBoundary>
         <SpeedInsights />
-        <Analytics />
       </body>
     </html>
   );

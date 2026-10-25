@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle, Trophy } from "lucide-react";
-import { VOTE_URL, AUTHOR_URL } from "@/lib/data";
+import { VOTE_URL, AUTHOR_URL, PRODUCT_HUNT_BADGE_URL } from "@/lib/data";
 
 const tape = (
   <svg xmlns="http://www.w3.org/2000/svg" width="95" height="80" viewBox="0 0 95 80" fill="none" aria-hidden>
@@ -89,6 +89,21 @@ export function TapedFooter() {
               ankitdey.dev
             </a>
           </p>
+          <a
+            href={PRODUCT_HUNT_BADGE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Sync Music on Product Hunt"
+          >
+            <img
+              alt="Sync Music - Sync, Discord Music Bot | Product Hunt"
+              width={250}
+              height={54}
+              loading="lazy"
+              className="h-[54px] w-[250px]"
+              src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1292587&theme=dark&t=1792957819028"
+            />
+          </a>
         </div>
 
         <div className="flex gap-4 items-center">

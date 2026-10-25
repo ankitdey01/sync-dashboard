@@ -1,12 +1,32 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
+import { NextResponse, type NextRequest } from "next/server";
 
-// Resource-based auth (Clerk Core 3): no path checks here, 
-// clerkMiddleware only provides auth context. Currently every route
-// (/, /sign-in, /sign-up) is public. When /dashboard lands, protect
-// each server resource with `await auth.protect()` and handle the
-// signed-out UX with <Show>/<RedirectToSignIn>, per
-// https://clerk.com/docs/guides/development/upgrading/upgrade-guides/migrate-from-create-route-matcher
-export default clerkMiddleware();
+const MARKDOWN_ACCEPT = "text/markdown";
+
+function acceptsMarkdown(request: NextRequest) {
+  return request.headers.get("accept")?.includes(MARKDOWN_ACCEPT) ?? false;
+}
+
+export default clerkMiddleware((_auth, request) => {
+  if (acceptsMarkdown(request)) {
+    const pathname = request.nextUrl.pathname;
+    
+    if (pathname === "/") {
+      return NextResponse.rewrite(new URL("/agent-content/home", request.url));
+    }
+
+    // Allow /docs, /llms.txt, and /sitemap.xml to reach their existing routes
+    if (pathname === "/docs" || pathname === "/llms.txt" || pathname === "/sitemap.xml") {
+      return NextResponse.next();
+    }
+
+    if (!pathname.startsWith("/agent-content/")) {
+      return NextResponse.rewrite(new URL("/agent-content/not-found", request.url));
+    }
+  }
+
+  return NextResponse.next();
+});
 
 export const config = {
   matcher: [
